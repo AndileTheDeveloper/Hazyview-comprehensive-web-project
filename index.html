@@ -1,10 +1,2356 @@
-<html>
+<!doctype html>
+<html lang="en-ZA">
   <head>
-    <tilte>Hazyview Comprehensive School</tilte>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Discover Hazyview Comprehensive School in Mahushu, Mpumalanga. Explore our technical subjects, school life and admissions enquiries."
+    >
+    <meta name="theme-color" content="#1b79b9">
+    <link rel="preload" as="image" href="./images/Banner-3.png" fetchpriority="high">
+    <title>Hazyview Comprehensive School</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #303438;
+        --muted: #777;
+        --forest: #1b79b9;
+        --leaf: #eaf5fc;
+        --paper: #fff;
+        --white: #fff;
+        --line: #e3e3e3;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: Arial, "Segoe UI", sans-serif;
+        --shadow: 0 12px 30px rgb(0 0 0 / 10%);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #1b79b9;
+        outline-offset: 4px;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 20;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.65rem 1rem;
+        transform: translateY(-160%);
+        border-radius: 0.5rem;
+        color: var(--white);
+        background: var(--forest);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .topbar {
+        position: relative;
+        overflow: hidden;
+        color: #222;
+        background: linear-gradient(112deg, #f8fcff 0%, #eaf5fc 55%, #fff 100%);
+        font-size: 0.95rem;
+      }
+
+      .topbar::before {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 5px;
+        background: linear-gradient(90deg, #12669e 0%, #1b79b9 55%, #8ec8e8 100%);
+        content: "";
+      }
+
+      .topbar-inner,
+      .nav-inner,
+      .container {
+        width: min(1400px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .topbar-inner {
+        display: flex;
+        min-height: 145px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding-top: 5px;
+      }
+
+      .topbar a {
+        text-decoration: none;
+      }
+
+      .topbar a:hover {
+        color: var(--forest);
+      }
+
+      .topbar-location {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .topbar-location svg {
+        width: 24px;
+        color: var(--forest);
+      }
+
+      .topbar-contact {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        align-items: center;
+        gap: 1rem 2rem;
+      }
+
+      .contact-toggle {
+        display: none;
+      }
+
+      .contact-details {
+        width: min(100%, 520px);
+      }
+
+      .contact-point {
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid rgb(27 121 185 / 13%);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 82%);
+        box-shadow: 0 5px 16px rgb(18 75 110 / 6%);
+        text-decoration: none;
+        transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      }
+
+      .topbar-contact a:hover {
+        transform: translateY(-2px);
+        border-color: rgb(27 121 185 / 35%);
+        box-shadow: 0 8px 20px rgb(18 75 110 / 11%);
+      }
+
+      .contact-point svg {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        padding: 7px;
+        border-radius: 50%;
+        color: #fff;
+        background: linear-gradient(145deg, #258ecb, #12669e);
+        box-shadow: 0 3px 8px rgb(18 102 158 / 22%);
+      }
+
+      .brand-logo {
+        width: 104px;
+        height: 88px;
+        flex: 0 0 auto;
+        object-fit: contain;
+        padding: 0.35rem;
+        border: 1px solid rgb(27 121 185 / 16%);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 22px rgb(18 75 110 / 11%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand-name {
+        display: grid;
+        gap: 0.25rem;
+        line-height: 1.2;
+      }
+
+      .brand-name strong {
+        color: var(--forest);
+        font-family: var(--serif);
+        font-size: clamp(1.9rem, 3vw, 2.45rem);
+        letter-spacing: -0.035em;
+      }
+
+      .brand-name span {
+        color: #61798a;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 4px solid #9ed5f3;
+        background: linear-gradient(100deg, #155f92 0%, #1b79b9 52%, #176da7 100%);
+        box-shadow: 0 8px 22px rgb(12 57 88 / 18%);
+      }
+
+      .nav-inner {
+        display: flex;
+        min-height: 68px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .primary-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 1rem;
+      }
+
+      .primary-nav a {
+        position: relative;
+        padding: 0.5rem 0.1rem;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.035em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: color 160ms ease, background 160ms ease;
+      }
+
+      .school-info-menu {
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      .school-info-trigger {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.1rem;
+        border: 0;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.035em;
+        text-transform: uppercase;
+      }
+
+      .school-info-trigger::after {
+        width: 7px;
+        height: 7px;
+        transform: translateY(-2px) rotate(45deg);
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        content: "";
+        transition: transform 160ms ease;
+      }
+
+      .school-info-menu.is-open > .school-info-trigger::after {
+        transform: translateY(2px) rotate(225deg);
+      }
+
+      .school-info-submenu {
+        position: absolute;
+        z-index: 20;
+        top: 100%;
+        left: -1rem;
+        display: grid;
+        width: max-content;
+        min-width: 250px;
+        gap: 0.15rem;
+        padding: 0.55rem;
+        border: 1px solid rgb(27 121 185 / 17%);
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 14px 30px rgb(12 57 88 / 22%);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-0.45rem);
+        transform-origin: top center;
+        visibility: hidden;
+        transition:
+          opacity 180ms ease,
+          transform 180ms cubic-bezier(0.2, 0.7, 0.25, 1),
+          visibility 0s linear 180ms;
+      }
+
+      .school-info-menu.is-open > .school-info-submenu {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+        visibility: visible;
+        transition-delay: 0s;
+      }
+
+      .school-info-submenu a {
+        display: block;
+        padding: 0.7rem 0.8rem;
+        border-radius: 4px;
+        color: #24506b;
+        font-size: 0.86rem;
+        letter-spacing: 0;
+        text-transform: none;
+        text-decoration: none;
+      }
+
+      .school-info-submenu a:hover,
+      .school-info-submenu a:focus-visible {
+        color: #125d90;
+        background: #eaf5fc;
+      }
+
+      .primary-nav .school-info-submenu a:hover,
+      .primary-nav .school-info-submenu a:focus-visible {
+        color: #125d90;
+      }
+
+      .school-info-submenu a::after {
+        display: none;
+      }
+
+      .primary-nav a:not(.nav-cta)::after {
+        position: absolute;
+        right: 0;
+        bottom: 0.1rem;
+        left: 0;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: #bde8ff;
+        content: "";
+        transition: transform 160ms ease;
+      }
+
+      .primary-nav a:hover {
+        color: #eaf5ff;
+      }
+
+      .primary-nav a:not(.nav-cta):hover::after,
+      .primary-nav a:not(.nav-cta):focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .primary-nav .nav-cta {
+        padding: 0.75rem 1rem;
+        border: 1px solid rgb(255 255 255 / 46%);
+        border-radius: 4px;
+        color: #fff;
+        background: rgb(255 255 255 / 10%);
+      }
+
+      .primary-nav .nav-cta:hover {
+        color: #fff;
+        background: rgb(255 255 255 / 19%);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgb(255 255 255 / 45%);
+        border-radius: 3px;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .menu-toggle svg {
+        width: 21px;
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        min-height: clamp(560px, calc(100svh - 213px), 780px);
+        padding: 2rem 0 1.5rem;
+        color: #fff;
+        background: #185f8c;
+      }
+
+      .hero-slides,
+      .hero-shade {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+      }
+
+      .hero-slides {
+        pointer-events: none;
+      }
+
+      .hero-slide {
+        position: absolute;
+        overflow: hidden;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        background-position: center 48%;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: 100% auto;
+        transition: opacity 1100ms ease;
+      }
+
+      .hero-slide.is-active {
+        opacity: 1;
+      }
+
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 48%;
+        transform: scale(1);
+        transition: transform 8s linear;
+      }
+
+      .hero-slides.is-enhanced .hero-slide img {
+        opacity: 0;
+      }
+
+      .hero-slide.is-active img {
+        transform: scale(1.055);
+      }
+
+      .hero-shade {
+        z-index: 0;
+        background: linear-gradient(90deg, rgb(8 35 58 / 78%) 0%, rgb(8 35 58 / 58%) 48%, rgb(8 35 58 / 16%) 100%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 1;
+        align-items: stretch;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-inline: clamp(1rem, 2vw, 1.5rem);
+      }
+
+      .hero-content {
+        max-width: 760px;
+        margin-block: auto;
+        padding-block: clamp(3rem, 7vh, 5.5rem);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--forest);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 920px;
+        margin: 1rem 0 1.25rem;
+        font-family: var(--serif);
+        font-size: clamp(2.7rem, 5vw, 4rem);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+      }
+
+      h1 span {
+        color: inherit;
+        font-style: normal;
+      }
+
+      .hero-copy {
+        max-width: 900px;
+        margin-bottom: 1.8rem;
+        color: #fff;
+        font-size: clamp(1.05rem, 2vw, 1.55rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.76rem 1.15rem;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        color: var(--white);
+        background: var(--forest);
+      }
+
+      .button-primary:hover {
+        background: #12669e;
+      }
+
+      .button-secondary {
+        border-color: rgb(255 255 255 / 70%);
+        color: #fff;
+        background: transparent;
+      }
+
+      .button-secondary:hover {
+        border-color: #fff;
+        background: rgb(255 255 255 / 15%);
+      }
+
+      .button svg {
+        width: 16px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 1.65rem;
+        color: rgb(255 255 255 / 88%);
+        font-size: 0.78rem;
+      }
+
+      .hero-note svg {
+        width: 17px;
+        color: #fff;
+      }
+
+      .hero .eyebrow {
+        color: #fff;
+      }
+
+      .hero-controls {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 720px);
+        margin: 0 auto 0 0;
+        padding: 1rem 1.2rem 0;
+        border: 1px solid rgb(255 255 255 / 27%);
+        border-radius: 3px;
+        background: rgb(9 42 68 / 40%);
+        backdrop-filter: blur(8px);
+      }
+
+      .hero-slide-info,
+      .hero-control-row,
+      .hero-transport,
+      .hero-pagination {
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-slide-info {
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.65rem;
+        color: #fff;
+        font-size: 0.8rem;
+      }
+
+      .hero-caption {
+        font-weight: 700;
+      }
+
+      .hero-counter {
+        flex: 0 0 auto;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-counter-separator {
+        margin-inline: 0.25rem;
+        opacity: 0.7;
+      }
+
+      .hero-control-row {
+        min-height: 43px;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .hero-pagination {
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .hero-dot,
+      .hero-transport button {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 70%);
+        border-radius: 50%;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+        transition: background 160ms ease, color 160ms ease;
+      }
+
+      .hero-dot {
+        width: 10px;
+        height: 10px;
+        border-color: rgb(255 255 255 / 75%);
+        background: rgb(255 255 255 / 42%);
+      }
+
+      .hero-dot[aria-current="true"] {
+        border-color: #fff;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgb(255 255 255 / 24%);
+      }
+
+      .hero-transport {
+        gap: 0.45rem;
+      }
+
+      .hero-transport button {
+        width: 38px;
+        height: 38px;
+      }
+
+      .hero-dot:hover,
+      .hero-transport button:hover {
+        color: #165f91;
+        background: #fff;
+      }
+
+      .hero-transport svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .hero-progress {
+        height: 3px;
+        overflow: hidden;
+        margin: 0 -1.2rem;
+        background: rgb(255 255 255 / 23%);
+      }
+
+      .hero-progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .hero-progress.is-running span {
+        animation: hero-progress 5.5s linear;
+      }
+
+      @keyframes hero-progress {
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .trust-strip {
+        border-block: 1px solid var(--line);
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .trust-grid {
+        display: grid;
+        min-height: 112px;
+        align-items: center;
+        gap: 1rem;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 1.2rem 0;
+      }
+
+      .trust-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        place-items: center;
+        border: 1px solid #d5e5f0;
+        border-radius: 13px;
+        color: var(--forest);
+        background: #f2f8fc;
+      }
+
+      .trust-icon svg {
+        width: 20px;
+      }
+
+      .trust-item strong,
+      .trust-item span {
+        display: block;
+      }
+
+      .trust-item strong {
+        font-size: 0.86rem;
+      }
+
+      .trust-item span {
+        margin-top: 0.1rem;
+        color: var(--muted);
+        font-size: 0.74rem;
+      }
+
+      .section {
+        padding-block: clamp(4.5rem, 8vw, 7.2rem);
+      }
+
+      .section-heading {
+        max-width: 650px;
+        margin: 0 auto 2.6rem;
+        text-align: center;
+      }
+
+      .section-heading .eyebrow {
+        justify-content: center;
+      }
+
+      .section-heading .eyebrow,
+      .about-copy .eyebrow,
+      .contact-copy .eyebrow,
+      .faq-intro .eyebrow {
+        color: var(--forest);
+      }
+
+      .section-heading h2,
+      .about-copy h2,
+      .admissions-copy h2,
+      .contact-copy h2 {
+        margin: 0.75rem 0 0.8rem;
+        font-family: var(--serif);
+        font-size: clamp(2.25rem, 4vw, 3.6rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .section-heading > p,
+      .about-copy > p,
+      .admissions-copy > p,
+      .contact-copy > p {
+        color: var(--muted);
+      }
+
+      .programs-section {
+        background: #f3f3f3;
+      }
+
+      .program-grid {
+        display: grid;
+        gap: 1.15rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .program-card {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(1.5rem, 3vw, 2.2rem);
+        border: 1px solid #e5e5e5;
+        border-radius: 3px;
+        background: var(--white);
+      }
+
+      .program-card::after {
+        position: absolute;
+        top: -3rem;
+        right: -3rem;
+        width: 8rem;
+        height: 8rem;
+        border-radius: 50%;
+        background: #f1f7fb;
+        content: "";
+      }
+
+      .program-card-header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .program-kicker {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: #777;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .program-card h3 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.75rem;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+      }
+
+      .program-number {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 3px;
+        color: var(--forest);
+        background: #e9f3fa;
+        font-family: var(--serif);
+        font-size: 1.1rem;
+      }
+
+      .subject-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.52rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .subject-list li {
+        padding: 0.43rem 0.68rem;
+        border: 1px solid #e5e5e5;
+        border-radius: 999px;
+        color: #4c4c4c;
+        background: #fff;
+        font-size: 0.75rem;
+      }
+
+      .subject-note {
+        margin: 1.3rem 0 0;
+        color: #777;
+        font-size: 0.75rem;
+      }
+
+      .about-grid {
+        display: grid;
+        align-items: center;
+        gap: clamp(2.5rem, 7vw, 6rem);
+        grid-template-columns: 0.95fr 1fr;
+      }
+
+      .about-visual {
+        position: relative;
+        min-height: 350px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #eee url("./images/Hazyview-CS--19-.jpg") center / cover no-repeat;
+      }
+
+      .about-visual::before,
+      .about-visual::after {
+        display: none;
+      }
+
+      .about-quote {
+        position: absolute;
+        z-index: 1;
+        top: 1.6rem;
+        left: 1.6rem;
+        max-width: 260px;
+        padding: 1.1rem 1.15rem;
+        border: 1px solid rgb(255 255 255 / 65%);
+        border-radius: 1rem;
+        background: rgb(255 255 255 / 83%);
+        box-shadow: 0 14px 36px rgb(0 0 0 / 12%);
+        backdrop-filter: blur(8px);
+      }
+
+      .about-quote svg {
+        width: 21px;
+        margin-bottom: 0.55rem;
+        color: var(--forest);
+      }
+
+      .about-quote p {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        line-height: 1.45;
+      }
+
+      .about-copy h2 {
+        max-width: 480px;
+      }
+
+      .values-list {
+        display: grid;
+        gap: 1rem;
+        margin: 1.6rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .values-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        color: #444;
+        font-size: 0.9rem;
+      }
+
+      .check {
+        display: grid;
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+        place-items: center;
+        margin-top: 0.05rem;
+        border-radius: 50%;
+        color: var(--forest);
+        background: #e9f3fa;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .life-section {
+        padding-block: 0 clamp(4.5rem, 8vw, 7rem);
+      }
+
+      .life-panel {
+        display: grid;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #f3f3f3;
+        grid-template-columns: 0.85fr 1.15fr;
+      }
+
+      .life-intro {
+        padding: clamp(1.7rem, 4vw, 3rem);
+      }
+
+      .life-intro h2 {
+        margin: 0.7rem 0;
+        font-family: var(--serif);
+        font-size: clamp(2rem, 3.6vw, 3.1rem);
+        font-weight: 400;
+        letter-spacing: -0.05em;
+        line-height: 1.08;
+      }
+
+      .life-intro p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .life-details {
+        display: grid;
+        align-content: center;
+        gap: 1px;
+        background: #e2e2e2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .life-card {
+        min-height: 142px;
+        padding: 1.45rem;
+        background: #fff;
+      }
+
+      .life-card svg {
+        width: 23px;
+        margin-bottom: 0.65rem;
+        color: var(--forest);
+      }
+
+      .life-card strong {
+        display: block;
+        font-size: 0.88rem;
+      }
+
+      .life-card span {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .admissions-section {
+        padding-block: clamp(4rem, 7vw, 6rem);
+        color: var(--white);
+        background: var(--forest);
+      }
+
+      .admissions-grid {
+        display: grid;
+        align-items: center;
+        gap: 3rem;
+        grid-template-columns: 1fr auto;
+      }
+
+      .admissions-copy {
+        max-width: 650px;
+      }
+
+      .admissions-copy .eyebrow {
+        color: #fff;
+      }
+
+      .admissions-copy h2 {
+        max-width: 600px;
+        margin-top: 0.7rem;
+      }
+
+      .admissions-copy > p {
+        max-width: 570px;
+        margin-bottom: 0;
+        color: rgb(255 255 255 / 74%);
+      }
+
+      .admissions-actions {
+        display: grid;
+        justify-items: start;
+        gap: 0.8rem;
+      }
+
+      .admissions-actions .button-primary {
+        color: var(--forest);
+        background: #fff;
+      }
+
+      .admissions-actions .button-primary:hover {
+        background: #eaf5fc;
+      }
+
+      .admissions-actions .button-secondary {
+        border-color: rgb(255 255 255 / 26%);
+        color: var(--white);
+      }
+
+      .admissions-actions .button-secondary:hover {
+        background: rgb(255 255 255 / 9%);
+      }
+
+      .contact-section {
+        background: #f3f3f3;
+      }
+
+      .contact-grid {
+        display: grid;
+        align-items: start;
+        gap: clamp(2.5rem, 7vw, 6rem);
+        grid-template-columns: 0.8fr 1.2fr;
+      }
+
+      .contact-copy h2 {
+        max-width: 420px;
+      }
+
+      .contact-cards {
+        display: grid;
+        gap: 0.8rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-card {
+        min-height: 145px;
+        padding: 1.25rem;
+        border: 1px solid #e5e5e5;
+        border-radius: 3px;
+        background: var(--white);
+        text-decoration: none;
+        transition:
+          transform 160ms ease,
+          border-color 160ms ease;
+      }
+
+      a.contact-card:hover {
+        transform: translateY(-2px);
+        border-color: #88b9d8;
+      }
+
+      .contact-card-icon {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        margin-bottom: 0.85rem;
+        border-radius: 3px;
+        color: var(--forest);
+        background: #e9f3fa;
+      }
+
+      .contact-card-icon svg {
+        width: 18px;
+      }
+
+      .contact-card strong,
+      .contact-card span {
+        display: block;
+      }
+
+      .contact-card strong {
+        font-size: 0.83rem;
+      }
+
+      .contact-card span {
+        margin-top: 0.15rem;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .faq-section {
+        padding-block: clamp(4.5rem, 8vw, 6.5rem);
+      }
+
+      .faq-grid {
+        display: grid;
+        align-items: start;
+        gap: clamp(2.5rem, 7vw, 6rem);
+        grid-template-columns: 0.75fr 1.25fr;
+      }
+
+      .faq-intro h2 {
+        margin: 0.75rem 0;
+        font-family: var(--serif);
+        font-size: clamp(2.2rem, 4vw, 3.25rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .faq-intro p {
+        color: var(--muted);
+      }
+
+      .faq-list details {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq-list details:first-child {
+        border-top: 1px solid var(--line);
+      }
+
+      .faq-list summary {
+        position: relative;
+        padding: 1.2rem 2rem 1.2rem 0;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-weight: 650;
+        list-style: none;
+      }
+
+      .faq-list summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-list summary::after {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        color: var(--forest);
+        content: "+";
+        font-size: 1.45rem;
+        font-weight: 400;
+        transform: translateY(-55%);
+      }
+
+      .faq-list details[open] summary::after {
+        content: "−";
+      }
+
+      .faq-list details p {
+        max-width: 570px;
+        margin: -0.2rem 2rem 1.15rem 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .site-footer {
+        padding: 2rem 0;
+        color: rgb(255 255 255 / 76%);
+        background: #12669e;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      .footer-brand .brand-logo {
+        width: 48px;
+        height: 42px;
+        border-radius: 2px;
+        background: #fff;
+      }
+
+      .footer-brand strong {
+        display: block;
+        color: var(--white);
+        font-size: 0.8rem;
+      }
+
+      .footer-brand span {
+        display: block;
+        color: rgb(255 255 255 / 76%);
+        font-size: 0.68rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.15rem;
+      }
+
+      .footer-links a {
+        color: inherit;
+        font-size: 0.76rem;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--leaf);
+      }
+
+      .footer-note {
+        margin: 1.4rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid rgb(255 255 255 / 11%);
+        color: rgb(255 255 255 / 53%);
+        font-size: 0.69rem;
+      }
+
+      @media (max-width: 800px) {
+        h1 {
+          font-size: clamp(2.7rem, 7vw, 3.7rem);
+        }
+
+        .about-grid {
+          gap: 2.5rem;
+        }
+
+        .contact-grid,
+        .faq-grid {
+          gap: 2.5rem;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .topbar-inner,
+        .nav-inner,
+        .container {
+          width: min(100% - 2rem, 520px);
+        }
+
+        .topbar-inner {
+          position: relative;
+          flex-wrap: wrap;
+          min-height: 76px;
+          align-items: center;
+          gap: 0.5rem;
+          padding-block: 0.65rem;
+        }
+
+        .brand-logo {
+          width: 56px;
+          height: 52px;
+          border-radius: 9px;
+        }
+
+        .brand {
+          width: 100%;
+          min-width: 0;
+          gap: 0.55rem;
+          margin-right: 0;
+          padding-right: 3.25rem;
+        }
+
+        .brand-name strong {
+          font-size: clamp(1.05rem, 5vw, 1.3rem);
+        }
+
+        .brand-name span {
+          font-size: clamp(0.55rem, 2.7vw, 0.68rem);
+          letter-spacing: 0.04em;
+        }
+
+        .contact-details {
+          display: block;
+          width: 100%;
+        }
+
+        .contact-toggle {
+          position: absolute;
+          top: 11px;
+          right: 0;
+          display: flex;
+          width: 42px;
+          height: 42px;
+          flex: 0 0 42px;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid rgb(27 121 185 / 24%);
+          border-radius: 50%;
+          color: var(--forest);
+          background: #fff;
+          box-shadow: 0 4px 12px rgb(18 75 110 / 9%);
+          cursor: pointer;
+          list-style: none;
+        }
+
+        .contact-toggle::-webkit-details-marker {
+          display: none;
+        }
+
+        .contact-toggle svg {
+          width: 19px;
+          height: 19px;
+          transition: transform 180ms ease;
+        }
+
+        .contact-details[open] .contact-toggle svg {
+          transform: rotate(180deg);
+        }
+
+        .topbar-contact {
+          display: none;
+          width: 100%;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.45rem;
+          padding-top: 0.3rem;
+        }
+
+        .contact-details:not([open]) > .topbar-contact {
+          display: none;
+        }
+
+        .contact-details[open] .topbar-contact {
+          display: grid;
+        }
+
+        .topbar-contact a:nth-child(2) {
+          grid-column: 1 / -1;
+        }
+
+        .contact-point {
+          min-width: 0;
+          min-height: 44px;
+          gap: 0.4rem;
+          padding: 0.4rem 0.45rem;
+          border-radius: 6px;
+          font-size: 0.7rem;
+        }
+
+        .contact-point span {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+
+        .contact-point svg {
+          width: 25px;
+          height: 25px;
+          flex: 0 0 25px;
+          padding: 5px;
+        }
+
+        .topbar-location {
+          grid-column: 1 / -1;
+        }
+
+        .nav-inner {
+          min-height: 58px;
+          justify-content: flex-end;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .primary-nav {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          padding: 0.75rem 1rem 1rem;
+          border-bottom: 1px solid var(--line);
+          background: var(--forest);
+          box-shadow: 0 16px 24px rgb(0 0 0 / 15%);
+        }
+
+        .primary-nav.is-open {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+        }
+
+        .primary-nav a {
+          padding: 0.8rem 0.4rem;
+        }
+
+        .school-info-menu {
+          width: 100%;
+        }
+
+        .primary-nav .school-info-trigger {
+          min-height: 48px;
+          padding: 0.8rem 0.4rem;
+        }
+
+        .school-info-submenu {
+          position: static;
+          display: none;
+          width: 100%;
+          min-width: 0;
+          gap: 0;
+          padding: 0 0 0.5rem 0.85rem;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+          transform: none;
+        }
+
+        .school-info-menu.is-open > .school-info-submenu {
+          display: grid;
+          transform: none;
+        }
+
+        .primary-nav .school-info-submenu a {
+          padding: 0.7rem 0.8rem;
+          border-left: 2px solid rgb(189 232 255 / 45%);
+          border-radius: 0;
+          color: rgb(255 255 255 / 92%);
+          font-size: 0.9rem;
+        }
+
+        .primary-nav .school-info-submenu a:hover,
+        .primary-nav .school-info-submenu a:focus-visible {
+          color: #fff;
+          background: rgb(255 255 255 / 10%);
+        }
+
+        .primary-nav .nav-cta {
+          margin-top: 0.4rem;
+          padding-inline: 1rem;
+          text-align: center;
+        }
+
+        .hero {
+          min-height: clamp(580px, calc(100svh - 200px), 740px);
+          padding-block: 1.5rem 1rem;
+        }
+
+        .hero-slide {
+          background-attachment: scroll;
+          background-size: 100% auto;
+        }
+
+        h1 {
+          max-width: 480px;
+          font-size: clamp(2.45rem, 10vw, 3.7rem);
+        }
+
+        .hero-controls {
+          width: 100%;
+          padding: 0.8rem 0.85rem 0;
+        }
+
+        .hero-progress {
+          margin-inline: -0.85rem;
+        }
+
+        .hero-slide-info {
+          font-size: 0.73rem;
+        }
+
+        .trust-grid {
+          min-height: 0;
+          gap: 0;
+          grid-template-columns: 1fr;
+        }
+
+        .trust-item {
+          padding: 0.9rem 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .trust-item:last-child {
+          border-bottom: 0;
+        }
+
+        .section {
+          padding-block: 4.2rem;
+        }
+
+        .program-grid,
+        .about-grid,
+        .life-panel,
+        .admissions-grid,
+        .contact-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .program-grid {
+          gap: 0.85rem;
+        }
+
+        .about-visual {
+          min-height: 290px;
+        }
+
+        .life-section {
+          padding-bottom: 4.2rem;
+        }
+
+        .life-details {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .life-card {
+          min-height: 125px;
+          padding: 1.1rem;
+        }
+
+        .admissions-grid {
+          gap: 1.6rem;
+        }
+
+        .admissions-actions {
+          display: flex;
+          flex-wrap: wrap;
+        }
+
+        .contact-cards {
+          gap: 0.65rem;
+        }
+
+        .contact-card {
+          min-height: 136px;
+          padding: 1rem;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 650px) and (orientation: portrait) {
+        .hero-slide {
+          background-size: auto 100%;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .brand-name strong {
+          font-size: 1rem;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+        }
+
+        .contact-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .hero-slide img {
+          transform: none !important;
+          transition: none;
+        }
+
+        .hero-progress.is-running span {
+          animation: none;
+        }
+      }
+    </style>
   </head>
-  <header>Hazyview Comprehensive School</header>
-<body>
-  
-  
-</body>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#home" aria-label="Hazyview Comprehensive School home">
+          <img class="brand-logo" src="./images/school-logo.jpg" alt="">
+          <span class="brand-name">
+            <strong>Hazyview</strong>
+            <span>Comprehensive School</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="nav-inner">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About us</a>
+          <div class="school-info-menu">
+            <button class="school-info-trigger" type="button" aria-expanded="false" aria-controls="school-info-submenu">School info</button>
+            <div class="school-info-submenu" id="school-info-submenu">
+              <a href="#school-info-fees">Fees and finance</a>
+              <a href="#school-info-uniform">Stationery and uniform</a>
+              <a href="#school-info-policies">Policies</a>
+              <a href="#school-info-timetables">Timetables</a>
+            </div>
+          </div>
+          <a href="./sports.html">Sports &amp; Athletics</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="./contact.html">Contact us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section
+        class="hero"
+        id="home"
+        aria-labelledby="hero-title"
+        aria-roledescription="carousel"
+        aria-label="Scenes from Hazyview Comprehensive School"
+        data-carousel
+      >
+        <div class="hero-slides">
+          <figure class="hero-slide is-active" data-caption="Our school, in the heart of Mahushu" role="group" aria-roledescription="slide" aria-label="1 of 7" aria-hidden="false">
+            <img src="./images/Banner-3.png" alt="" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="hero-slide" data-caption="Life around the school" role="group" aria-roledescription="slide" aria-label="2 of 7" aria-hidden="true">
+            <img src="./images/landing-originals/school-community.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="hero-slide" data-caption="Learning in the classroom" role="group" aria-roledescription="slide" aria-label="3 of 7" aria-hidden="true">
+            <img src="./images/landing-originals/classroom-learning.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="hero-slide" data-caption="Learners helping one another grow" role="group" aria-roledescription="slide" aria-label="4 of 7" aria-hidden="true">
+            <img src="./images/landing-originals/learner-support.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="hero-slide" data-caption="Hands-on technical learning" role="group" aria-roledescription="slide" aria-label="5 of 7" aria-hidden="true">
+            <img src="./images/landing-originals/technical-learning.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="hero-slide" data-caption="Our school grounds" role="group" aria-roledescription="slide" aria-label="6 of 7" aria-hidden="true">
+            <img src="./images/landing-originals/school-grounds.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="hero-slide" data-caption="Hospitality studies in action" role="group" aria-roledescription="slide" aria-label="7 of 7" aria-hidden="true">
+            <img src="./images/landing-originals/hospitality-learning.jpg" alt="" decoding="async">
+          </figure>
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">Welcome to Hazyview Comprehensive School</span>
+            <h1 id="hero-title">Find your place.<br>Discover your potential.</h1>
+            <p class="hero-copy">
+              We strive to provide quality education and develop every learner’s full potential.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#admissions">
+                Admissions
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="button button-secondary" href="#programmes">Discover our school</a>
+            </div>
+          </div>
+          <div class="hero-controls">
+            <div class="hero-slide-info">
+              <span class="hero-caption" data-slide-caption>Our school, in the heart of Mahushu</span>
+              <span class="hero-counter"><span data-slide-current>01</span><span class="hero-counter-separator">/</span><span data-slide-total>07</span></span>
+            </div>
+            <div class="hero-control-row">
+              <div class="hero-pagination" role="group" aria-label="Choose a school photo">
+                <button class="hero-dot" type="button" aria-label="Show photo: school grounds" aria-current="true" data-slide-to="0"></button>
+                <button class="hero-dot" type="button" aria-label="Show photo: school community" aria-current="false" data-slide-to="1"></button>
+                <button class="hero-dot" type="button" aria-label="Show photo: classroom lesson" aria-current="false" data-slide-to="2"></button>
+                <button class="hero-dot" type="button" aria-label="Show photo: learner support" aria-current="false" data-slide-to="3"></button>
+                <button class="hero-dot" type="button" aria-label="Show photo: technical learning" aria-current="false" data-slide-to="4"></button>
+                <button class="hero-dot" type="button" aria-label="Show photo: school grounds" aria-current="false" data-slide-to="5"></button>
+                <button class="hero-dot" type="button" aria-label="Show photo: hospitality studies" aria-current="false" data-slide-to="6"></button>
+              </div>
+              <div class="hero-transport" aria-label="Slideshow controls">
+                <button type="button" aria-label="Previous photo" data-slide-previous>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button type="button" aria-label="Pause slideshow" data-slide-toggle>
+                  <svg data-pause-icon viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 6v12m6-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <svg data-play-icon viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden>
+                    <path d="m9 6 10 6-10 6V6Z" fill="currentColor"/>
+                  </svg>
+                </button>
+                <button type="button" aria-label="Next photo" data-slide-next>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="hero-progress is-running" data-slide-progress aria-hidden="true"><span></span></div>
+            <span class="visually-hidden" role="status" aria-live="polite" data-slide-announcement></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="What makes our school special">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m4 8 8-4 8 4-8 4-8-4Zm3 2v5c3.2 2.7 6.8 2.7 10 0v-5M20 8v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span><strong>Learning for every learner</strong><span>Build a strong foundation for what's next</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span><strong>Technical pathways</strong><span>Explore practical, future-focused subjects</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20m6.5-8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm6-6.7a3.5 3.5 0 0 1 0 6.7m2 3h.1a3.4 3.4 0 0 1 3.4 3.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span><strong>A community that cares</strong><span>Families, learners and educators together</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section programs-section" id="programmes" aria-labelledby="programmes-title">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Learning at Hazyview CS</span>
+            <h2 id="programmes-title">Curiosity meets possibility.</h2>
+            <p>Explore learning across the GET and FET phases, with a range of academic and technical subjects.</p>
+          </div>
+          <div class="program-grid">
+            <article class="program-card">
+              <div class="program-card-header">
+                <div>
+                  <span class="program-kicker">Build your foundation</span>
+                  <h3>GET Phase</h3>
+                </div>
+                <span class="program-number" aria-hidden="true">01</span>
+              </div>
+              <ul class="subject-list" aria-label="GET Phase subjects">
+                <li>English</li>
+                <li>SiSwati Home Language</li>
+                <li>Mathematics</li>
+                <li>Natural Sciences</li>
+                <li>Social Sciences</li>
+                <li>History &amp; Geography</li>
+                <li>Life Orientation</li>
+                <li>Economic and Management Sciences</li>
+                <li>Mechanical Technology</li>
+                <li>Electrical Technology</li>
+              </ul>
+              <p class="subject-note">For current subject and grade information, please contact the school.</p>
+            </article>
+            <article class="program-card">
+              <div class="program-card-header">
+                <div>
+                  <span class="program-kicker">Find your direction</span>
+                  <h3>FET Phase</h3>
+                </div>
+                <span class="program-number" aria-hidden="true">02</span>
+              </div>
+              <ul class="subject-list" aria-label="FET Phase subjects">
+                <li>English</li>
+                <li>SiSwati</li>
+                <li>Mathematics</li>
+                <li>Technical Mathematics</li>
+                <li>Life Orientation</li>
+                <li>Life Sciences</li>
+                <li>Physical Sciences</li>
+                <li>Technical Sciences</li>
+                <li>Accounting</li>
+                <li>Computer Applications Technology</li>
+                <li>Engineering Graphics &amp; Design</li>
+                <li>Hospitality Studies</li>
+                <li>Mechanical Technology</li>
+                <li>Civil Technology</li>
+                <li>Electrical Technology</li>
+              </ul>
+              <p class="subject-note">Subject availability may vary. Contact the school for the latest information.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div class="about-visual" aria-hidden="true">
+            <div class="about-quote">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10.5 5.5C6.5 7 4.8 9.5 4.8 13.2c0 3 1.4 4.8 3.7 4.8 1.9 0 3.2-1.4 3.2-3.2 0-1.8-1.2-3-3-3-.3 0-.6 0-.9.1.3-2.1 1.7-3.8 4.2-5L10.5 5.5Zm9 0c-4 1.5-5.7 4-5.7 7.7 0 3 1.4 4.8 3.7 4.8 1.9 0 3.2-1.4 3.2-3.2 0-1.8-1.2-3-3-3-.3 0-.6 0-.9.1.3-2.1 1.7-3.8 4.2-5l-1.5-1.4Z"/>
+              </svg>
+              <p>Help every learner discover their full potential.</p>
+            </div>
+          </div>
+          <div class="about-copy">
+            <span class="eyebrow">A school with purpose</span>
+            <h2 id="about-title">A strong start for what comes next.</h2>
+            <p>
+              Hazyview Comprehensive School is a technical high school in Mahushu,
+              Mpumalanga. We believe quality education helps learners grow their
+              skills, confidence and ambition.
+            </p>
+            <p>
+              Our school community works together to support learning, encourage
+              personal growth and help every learner prepare for the future.
+            </p>
+            <ul class="values-list">
+              <li><span class="check" aria-hidden="true">✓</span><span>High academic standards and meaningful learning</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Competent educators who support learner progress</span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span>Parents and families as valued education partners</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="life-section" id="school-life" aria-labelledby="life-title">
+        <div class="container life-panel">
+          <div class="life-intro">
+            <span class="eyebrow">Beyond the classroom</span>
+            <h2 id="life-title">Make room for what you love.</h2>
+            <p>Learning also happens through teamwork, movement and shared experiences.</p>
+            <a class="button button-primary" href="./sports.html">
+              Sports &amp; Athletics
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+          <div class="life-details">
+            <div class="life-card">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m12 6 1.7 4.2L18 12l-4.3 1.8L12 18l-1.7-4.2L6 12l4.3-1.8L12 6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <strong>Football / Soccer</strong>
+              <span>Play with focus, teamwork and school spirit.</span>
+            </div>
+            <div class="life-card">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 4h10M8 4v5l-3 9a2 2 0 0 0 1.9 2.6h10.2A2 2 0 0 0 19 18l-3-9V4m-7 10h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 10h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <strong>Netball</strong>
+              <span>Move, communicate and grow together.</span>
+            </div>
+            <div class="life-card">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Zm0 0V21m4-13h8m-8 4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Discover your interests</strong>
+              <span>Explore subjects that connect with your ambitions.</span>
+            </div>
+            <div class="life-card">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+              <strong>Be part of the community</strong>
+              <span>Build friendships and support one another.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admissions-section" id="admissions" aria-labelledby="admissions-title">
+        <div class="container admissions-grid">
+          <div class="admissions-copy">
+            <span class="eyebrow">Your next chapter</span>
+            <h2 id="admissions-title">Thinking about joining our school?</h2>
+            <p>
+              Get in touch with the school office to ask about current admission
+              dates, available grades and the documents you may need. Our team can
+              help you find the right next step.
+            </p>
+          </div>
+          <div class="admissions-actions">
+            <a class="button button-primary" href="mailto:principal@hazyviewcs.co.za?subject=Admissions%20enquiry">
+              Email an enquiry
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="button button-secondary" href="tel:+27137985005">Call the school</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div class="contact-copy">
+            <span class="eyebrow">We’re here to help</span>
+            <h2 id="contact-title">Let’s start a conversation.</h2>
+            <p>Contact Hazyview Comprehensive School for admissions, school information or general enquiries.</p>
+          </div>
+          <div class="contact-cards">
+            <a class="contact-card" href="tel:+27137985005">
+              <span class="contact-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3-1.3-5.7-4-7-7l2-2-2-5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <strong>Call the school</strong>
+              <span>013 798 5005/16</span>
+            </a>
+            <a class="contact-card" href="mailto:principal@hazyviewcs.co.za">
+              <span class="contact-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <strong>Send an email</strong>
+              <span>principal@hazyviewcs.co.za</span>
+            </a>
+            <a class="contact-card" href="https://maps.google.com/?q=Hazyview+Comprehensive+School+Mahushu+South+Africa" target="_blank" rel="noopener noreferrer">
+              <span class="contact-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/>
+                  <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+              </span>
+              <strong>Find our school</strong>
+              <span>Mahushu, 1253, South Africa ↗</span>
+            </a>
+            <div class="contact-card">
+              <span class="contact-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11Z" stroke="currentColor" stroke-width="1.7"/>
+                  <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+              </span>
+              <strong>Visit us</strong>
+              <span>Mahushu, Mpumalanga</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="faq-intro">
+            <span class="eyebrow">Helpful information</span>
+            <h2 id="faq-title">A few things you might be wondering.</h2>
+            <p>Need information that isn’t listed here? Our school office is ready to assist.</p>
+            <a class="button button-secondary" href="mailto:principal@hazyviewcs.co.za">Ask the school</a>
+          </div>
+          <div class="faq-list">
+            <details class="school-info-answer" id="school-info-fees">
+              <summary>Fees and finance</summary>
+              <p>Please contact the school office for current fee information, banking details and finance arrangements.</p>
+            </details>
+            <details class="school-info-answer" id="school-info-uniform">
+              <summary>Stationery and uniform</summary>
+              <p>Please contact the school office for the current stationery list and uniform requirements.</p>
+            </details>
+            <details class="school-info-answer" id="school-info-policies">
+              <summary>Policies</summary>
+              <p>Contact the school office for current school policies and approved copies.</p>
+            </details>
+            <details class="school-info-answer" id="school-info-timetables">
+              <summary>Timetables</summary>
+              <p>Contact the school office for current learner timetables and schedule updates.</p>
+            </details>
+            <details>
+              <summary>How do I enquire about admissions?</summary>
+              <p>Email principal@hazyviewcs.co.za or call 013 798 5005/16 to ask about current dates, available grades and required documents.</p>
+            </details>
+            <details>
+              <summary>Which subjects does the school offer?</summary>
+              <p>Explore the GET and FET subject lists on this page. Contact the school to confirm current subject availability and grade options.</p>
+            </details>
+            <details>
+              <summary>Where is Hazyview Comprehensive School?</summary>
+              <p>The school is in Mahushu, Mpumalanga, South Africa. Use the “Find our school” link above for directions.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <a class="brand footer-brand" href="#home" aria-label="Back to Hazyview Comprehensive School home">
+            <img class="brand-logo" src="./images/school-logo.jpg" alt="">
+            <span><strong>Hazyview Comprehensive School</strong><span>Mahushu, Mpumalanga</span></span>
+          </a>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#about">Our school</a>
+            <a href="#programmes">Programmes</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./contact.html">Contact</a>
+          </nav>
+        </div>
+        <p class="footer-note">© <span id="current-year">2026</span> Hazyview Comprehensive School. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const primaryNav = document.querySelector("#primary-nav");
+      const schoolInfoMenu = document.querySelector(".school-info-menu");
+      const schoolInfoTrigger = schoolInfoMenu.querySelector(".school-info-trigger");
+      const desktopHover = window.matchMedia("(hover: hover) and (min-width: 651px)");
+      const currentYear = document.querySelector("#current-year");
+      const carousel = document.querySelector("[data-carousel]");
+      const heroSlides = carousel.querySelector(".hero-slides");
+      const slides = [...carousel.querySelectorAll(".hero-slide")];
+      const slideButtons = [...carousel.querySelectorAll("[data-slide-to]")];
+      const slideCaption = carousel.querySelector("[data-slide-caption]");
+      const slideCurrent = carousel.querySelector("[data-slide-current]");
+      const slideTotal = carousel.querySelector("[data-slide-total]");
+      const slideAnnouncement = carousel.querySelector("[data-slide-announcement]");
+      const slideProgress = carousel.querySelector("[data-slide-progress]");
+      const toggleSlideshow = carousel.querySelector("[data-slide-toggle]");
+      const pauseIcon = carousel.querySelector("[data-pause-icon]");
+      const playIcon = carousel.querySelector("[data-play-icon]");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const slideDuration = 7500;
+      let activeSlide = 0;
+      let isPaused = reducedMotion.matches;
+      let isInteracting = false;
+      let slideTimer;
+      let canEnhanceSlides = true;
+
+      slides.forEach((slide) => {
+        const image = slide.querySelector("img");
+
+        if (!image) {
+          console.error("Could not find the image for a landing page hero slide.");
+          canEnhanceSlides = false;
+          return;
+        }
+
+        slide.style.backgroundImage = `url("${image.src}")`;
+      });
+      if (canEnhanceSlides) {
+        heroSlides.classList.add("is-enhanced");
+      }
+
+      currentYear.textContent = new Date().getFullYear();
+      slideTotal.textContent = String(slides.length).padStart(2, "0");
+
+      function openSchoolInfoAnswer() {
+        if (!window.location.hash) {
+          return;
+        }
+        const answer = document.querySelector(window.location.hash);
+        if (answer && answer.matches(".school-info-answer")) {
+          answer.open = true;
+        }
+      }
+
+      openSchoolInfoAnswer();
+      window.addEventListener("hashchange", openSchoolInfoAnswer);
+
+      function updatePauseControl() {
+        const label = isPaused ? "Play slideshow" : "Pause slideshow";
+        toggleSlideshow.setAttribute("aria-label", label);
+        toggleSlideshow.title = label;
+        pauseIcon.hidden = isPaused;
+        playIcon.hidden = !isPaused;
+      }
+
+      function resetProgress() {
+        slideProgress.classList.remove("is-running");
+        if (!isPaused && !isInteracting && !document.hidden) {
+          slideProgress.offsetWidth;
+          slideProgress.classList.add("is-running");
+        }
+      }
+
+      function stopSlideshowTimer() {
+        window.clearTimeout(slideTimer);
+        slideProgress.classList.remove("is-running");
+      }
+
+      function scheduleNextSlide() {
+        stopSlideshowTimer();
+        if (isPaused || isInteracting || document.hidden) {
+          return;
+        }
+
+        resetProgress();
+        slideTimer = window.setTimeout(() => {
+          showSlide(activeSlide + 1);
+          scheduleNextSlide();
+        }, slideDuration);
+      }
+
+      function showSlide(index, announce = false) {
+        activeSlide = (index + slides.length) % slides.length;
+        const active = slides[activeSlide];
+        const caption = active.dataset.caption;
+
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === activeSlide;
+          slide.classList.toggle("is-active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+
+        slideButtons.forEach((button, buttonIndex) => {
+          button.setAttribute("aria-current", String(buttonIndex === activeSlide));
+        });
+
+        slideCaption.textContent = caption;
+        slideCurrent.textContent = String(activeSlide + 1).padStart(2, "0");
+        if (announce) {
+          slideAnnouncement.textContent = `Photo ${activeSlide + 1} of ${slides.length}: ${caption}`;
+        }
+
+        resetProgress();
+      }
+
+      function setInteracting(interacting) {
+        isInteracting = interacting;
+        if (interacting) {
+          stopSlideshowTimer();
+        } else {
+          scheduleNextSlide();
+        }
+      }
+
+      carousel.addEventListener("pointerenter", () => setInteracting(true));
+      carousel.addEventListener("pointerleave", () => {
+        setInteracting(carousel.contains(document.activeElement));
+      });
+      carousel.addEventListener("focusin", () => setInteracting(true));
+      carousel.addEventListener("focusout", () => {
+        window.setTimeout(() => {
+          setInteracting(carousel.matches(":hover") || carousel.contains(document.activeElement));
+        }, 0);
+      });
+
+      slideButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          showSlide(Number(button.dataset.slideTo), true);
+          scheduleNextSlide();
+        });
+      });
+
+      carousel.querySelector("[data-slide-previous]").addEventListener("click", () => {
+        showSlide(activeSlide - 1, true);
+        scheduleNextSlide();
+      });
+
+      carousel.querySelector("[data-slide-next]").addEventListener("click", () => {
+        showSlide(activeSlide + 1, true);
+        scheduleNextSlide();
+      });
+
+      toggleSlideshow.addEventListener("click", () => {
+        isPaused = !isPaused;
+        updatePauseControl();
+        scheduleNextSlide();
+      });
+
+      document.addEventListener("visibilitychange", scheduleNextSlide);
+
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches) {
+          isPaused = true;
+          updatePauseControl();
+          stopSlideshowTimer();
+        } else if (isPaused) {
+          isPaused = false;
+          updatePauseControl();
+          scheduleNextSlide();
+        }
+      });
+
+      function setMenuOpen(isOpen) {
+        primaryNav.classList.toggle("is-open", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      }
+
+      menuButton.addEventListener("click", () => {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+      });
+
+      primaryNav.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (link) {
+          if (link.hash) {
+            const answer = document.querySelector(link.hash);
+            if (answer && answer.matches(".school-info-answer")) {
+              answer.open = true;
+            }
+          }
+          setSchoolInfoOpen(false);
+          setMenuOpen(false);
+        }
+      });
+
+      function setSchoolInfoOpen(isOpen) {
+        schoolInfoMenu.classList.toggle("is-open", isOpen);
+        schoolInfoTrigger.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      schoolInfoMenu.addEventListener("pointerenter", (event) => {
+        if (desktopHover.matches && event.pointerType === "mouse") {
+          setSchoolInfoOpen(true);
+        }
+      });
+
+      schoolInfoMenu.addEventListener("pointerleave", (event) => {
+        if (
+          desktopHover.matches &&
+          event.pointerType === "mouse" &&
+          !schoolInfoMenu.contains(document.activeElement)
+        ) {
+          setSchoolInfoOpen(false);
+        }
+      });
+
+      schoolInfoTrigger.addEventListener("click", () => {
+        if (desktopHover.matches && schoolInfoMenu.matches(":hover")) {
+          setSchoolInfoOpen(true);
+        } else {
+          setSchoolInfoOpen(!schoolInfoMenu.classList.contains("is-open"));
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setSchoolInfoOpen(false);
+          setMenuOpen(false);
+          menuButton.focus();
+        }
+      });
+
+      updatePauseControl();
+      scheduleNextSlide();
+    </script>
+  </body>
 </html>

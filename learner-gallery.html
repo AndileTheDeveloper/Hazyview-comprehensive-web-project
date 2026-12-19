@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Browse Hazyview Comprehensive School learner-life photos by year."
+    >
+    <meta name="theme-color" content="#1b79b9">
+    <title>Learner's Life | Hazyview Comprehensive School</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #303438;
+        --muted: #6e7478;
+        --blue: #1b79b9;
+        --blue-dark: #12669e;
+        --blue-pale: #eaf5fc;
+        --line: #e3e8ec;
+        --paper: #fff;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: Arial, "Segoe UI", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 4px;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 3;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.65rem 1rem;
+        transform: translateY(-160%);
+        border-radius: 3px;
+        color: #fff;
+        background: var(--blue-dark);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .topbar {
+        background: #fff;
+      }
+
+      .topbar-inner {
+        display: flex;
+        min-height: 112px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 82px;
+        height: 68px;
+        object-fit: contain;
+      }
+
+      .brand-name {
+        display: grid;
+        line-height: 1.2;
+      }
+
+      .brand-name strong {
+        color: var(--blue);
+        font-size: 1.45rem;
+      }
+
+      .brand-name span {
+        color: #888;
+        font-size: 1.05rem;
+      }
+
+      .topbar-contact {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.4rem 1.4rem;
+        color: #45494c;
+        font-size: 0.88rem;
+      }
+
+      .topbar-contact a {
+        text-decoration: none;
+      }
+
+      .topbar-contact a:hover {
+        color: var(--blue);
+      }
+
+      .site-nav {
+        background: var(--blue);
+      }
+
+      .nav-inner {
+        display: flex;
+        min-height: 58px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .site-nav a {
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .page-hero {
+        padding-block: clamp(4rem, 9vw, 6.5rem);
+        color: #fff;
+        background: linear-gradient(115deg, #155d8e, var(--blue));
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: #e1f2ff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .page-hero h1 {
+        margin: 0.75rem 0 0.9rem;
+        font-family: var(--serif);
+        font-size: clamp(2.7rem, 7vw, 4.5rem);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.03;
+      }
+
+      .page-hero p {
+        max-width: 680px;
+        margin-bottom: 0;
+        color: rgb(255 255 255 / 88%);
+        font-size: 1.05rem;
+      }
+
+      .year-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        padding-block: 1.2rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .year-nav a {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--blue-dark);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .year-nav a:hover {
+        border-color: var(--blue);
+        background: var(--blue-pale);
+      }
+
+      .year-section {
+        padding-block: clamp(3rem, 7vw, 5rem);
+        scroll-margin-top: 1rem;
+      }
+
+      .year-heading {
+        max-width: 740px;
+        margin-bottom: 1.5rem;
+      }
+
+      .year-heading .eyebrow {
+        color: var(--blue);
+      }
+
+      .year-heading h2 {
+        margin: 0.55rem 0;
+        font-family: var(--serif);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+
+      .year-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .photo-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .photo-card {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .photo-card a {
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        background: var(--blue-pale);
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 220ms ease;
+      }
+
+      .photo-card a:hover img {
+        transform: scale(1.035);
+      }
+
+      .photo-viewer {
+        position: fixed;
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        max-height: none;
+        inset: 0;
+        padding: 3.5rem 4.5rem;
+        border: 0;
+        color: #fff;
+        background: rgb(10 16 22 / 96%);
+      }
+
+      .photo-viewer::backdrop {
+        background: rgb(10 16 22 / 96%);
+      }
+
+      .photo-viewer-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .photo-viewer button {
+        position: absolute;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 55%);
+        border-radius: 50%;
+        color: #fff;
+        background: rgb(30 41 50 / 75%);
+        cursor: pointer;
+        font: inherit;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .photo-viewer button:hover {
+        background: var(--blue);
+      }
+
+      .photo-viewer-close {
+        top: 1rem;
+        right: 1rem;
+      }
+
+      .photo-viewer-previous {
+        top: 50%;
+        left: 1rem;
+        transform: translateY(-50%);
+      }
+
+      .photo-viewer-next {
+        top: 50%;
+        right: 1rem;
+        transform: translateY(-50%);
+      }
+
+      .back-link {
+        display: inline-flex;
+        margin-block: 0 2.5rem;
+        color: var(--blue-dark);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      .site-footer {
+        padding-block: 1.5rem;
+        color: rgb(255 255 255 / 88%);
+        background: var(--blue-dark);
+        font-size: 0.82rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-inner a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .footer-inner a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 760px) {
+        .photo-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          width: min(100% - 2rem, 520px);
+        }
+
+        .topbar-inner {
+          min-height: 0;
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.7rem;
+          padding-block: 0.8rem;
+        }
+
+        .photo-viewer {
+          padding: 4rem 0.5rem;
+        }
+
+        .photo-viewer-previous {
+          left: 0.5rem;
+        }
+
+        .photo-viewer-next {
+          right: 0.5rem;
+        }
+
+        .brand img {
+          width: 64px;
+          height: 54px;
+        }
+
+        .brand-name strong {
+          font-size: 1.2rem;
+        }
+
+        .brand-name span {
+          font-size: 0.95rem;
+        }
+
+        .topbar-contact {
+          justify-content: flex-start;
+          font-size: 0.8rem;
+        }
+
+        .nav-inner {
+          min-height: 52px;
+        }
+
+        .photo-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .photo-card img {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./mobile-nav.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <a class="brand" href="./index.html" aria-label="Hazyview Comprehensive School home">
+            <img src="./images/school-logo.jpg" alt="">
+            <span class="brand-name">
+              <strong>Hazyview</strong>
+              <span>Comprehensive School</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="container nav-inner">
+          <button
+            class="mobile-nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="site-nav-links"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="site-nav-links" id="site-nav-links">
+            <a href="./index.html#home">Home</a>
+            <a href="./index.html#about">About us</a>
+            <a href="./index.html#school-info-timetables">School info</a>
+            <a href="./sports.html">Sports &amp; Athletics</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./contact.html">Contact us</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <span class="eyebrow">Learning, growing, belonging</span>
+          <h1 id="page-title">Learner's Life</h1>
+          <p>Explore moments from school life, with each photo album organized by year.</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <nav class="year-nav" aria-label="Photo albums by year">
+          <a href="#year-2022">2022</a>
+        </nav>
+
+        <section class="year-section" id="year-2022" aria-labelledby="year-2022-title">
+          <div class="year-heading">
+            <span class="eyebrow">Learner's Life photo album</span>
+            <h2 id="year-2022-title">2022</h2>
+            <p>School life, classroom learning and practical activities from the school's published 2022 gallery.</p>
+          </div>
+          <div class="photo-grid">
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-01.jpg" aria-label="Open 2022 school gathering photo">
+                <img src="./images/learner-life/2022/learner-life-2022-01.jpg" alt="Learners gathered outside together on campus">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-02.jpg" aria-label="Open 2022 learner community photo">
+                <img src="./images/learner-life/2022/learner-life-2022-02.jpg" alt="Learners meeting and talking outside a school building">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-03.jpg" aria-label="Open 2022 technical studies photo">
+                <img src="./images/learner-life/2022/learner-life-2022-03.jpg" alt="Learners in a technical studies workshop">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-04.jpg" aria-label="Open 2022 computer studies photo">
+                <img src="./images/learner-life/2022/learner-life-2022-04.jpg" alt="Learners working in the school computer lab">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-05.jpg" aria-label="Open 2022 classroom photo">
+                <img src="./images/learner-life/2022/learner-life-2022-05.jpg" alt="Learners studying together in a classroom">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-06.jpg" aria-label="Open 2022 classroom learning photo">
+                <img src="./images/learner-life/2022/learner-life-2022-06.jpg" alt="Learners taking part in a classroom lesson">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-07.jpg" aria-label="Open 2022 hospitality studies photo">
+                <img src="./images/learner-life/2022/learner-life-2022-07.jpg" alt="Learners taking part in a practical hospitality studies activity">
+              </a>
+            </figure>
+            <figure class="photo-card">
+              <a href="./images/learner-life/2022/originals/learner-life-2022-08.jpg" aria-label="Open 2022 learner collaboration photo">
+                <img src="./images/learner-life/2022/learner-life-2022-08.jpg" alt="Learners collaborating during a practical school activity">
+              </a>
+            </figure>
+          </div>
+        </section>
+
+        <a class="back-link" href="./gallery.html#learner-life">← Back to Gallery</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Hazyview Comprehensive School · Mahushu, Mpumalanga</span>
+        <a href="./index.html">Back to home</a>
+      </div>
+    </footer>
+    <script src="./photo-viewer.js" defer></script>
+      <script src="./mobile-nav.js" defer></script>
+  </body>
+</html>

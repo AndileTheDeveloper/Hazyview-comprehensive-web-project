@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title description">
+  <title id="title">Netball illustration</title>
+  <desc id="description">A netball beside a hoop and post.</desc>
+  <rect width="600" height="420" rx="8" fill="#eaf5fc"/>
+  <path d="M398 92v210M398 102h112M398 150h82" fill="none" stroke="#1b79b9" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+  <ellipse cx="486" cy="158" rx="36" ry="11" fill="none" stroke="#12669e" stroke-width="10"/>
+  <path d="m457 164 29 44 29-44m-58 0 58 0m-44 20 30 0" fill="none" stroke="#1b79b9" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="203" cy="245" r="96" fill="#f3a229" stroke="#ba7210" stroke-width="8"/>
+  <path d="M203 149c-35 25-53 57-53 96s18 71 53 96m0-192c35 25 53 57 53 96s-18 71-53 96M112 245h182m-168-48h140m-140 96h140" fill="none" stroke="#fff4dd" stroke-linecap="round" stroke-width="8"/>
+  <path d="M83 338h450" stroke="#c6dce9" stroke-linecap="round" stroke-width="8"/>
+</svg>

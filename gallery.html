@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Browse Hazyview Comprehensive School photos organized by sports and athletics, and staff."
+    >
+    <meta name="theme-color" content="#1b79b9">
+    <title>Gallery | Hazyview Comprehensive School</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #303438;
+        --muted: #6e7478;
+        --blue: #1b79b9;
+        --blue-dark: #12669e;
+        --blue-pale: #eaf5fc;
+        --line: #e3e8ec;
+        --paper: #fff;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: Arial, "Segoe UI", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 4px;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 3;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.65rem 1rem;
+        transform: translateY(-160%);
+        border-radius: 3px;
+        color: #fff;
+        background: var(--blue-dark);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .topbar {
+        background: #fff;
+      }
+
+      .topbar-inner {
+        display: flex;
+        min-height: 112px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 82px;
+        height: 68px;
+        object-fit: contain;
+      }
+
+      .brand-name {
+        display: grid;
+        line-height: 1.2;
+      }
+
+      .brand-name strong {
+        color: var(--blue);
+        font-size: 1.45rem;
+      }
+
+      .brand-name span {
+        color: #888;
+        font-size: 1.05rem;
+      }
+
+      .topbar-contact {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.4rem 1.4rem;
+        color: #45494c;
+        font-size: 0.88rem;
+      }
+
+      .topbar-contact a {
+        text-decoration: none;
+      }
+
+      .topbar-contact a:hover {
+        color: var(--blue);
+      }
+
+      .site-nav {
+        background: var(--blue);
+      }
+
+      .nav-inner {
+        display: flex;
+        min-height: 58px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .site-nav a {
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .page-hero {
+        --hero-text-color: #fff;
+        --hero-text-shadow: 0 2px 8px rgb(5 29 48 / 58%);
+        padding-block: clamp(4rem, 9vw, 6.5rem);
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgb(8 35 58 / 78%) 0%, rgb(8 35 58 / 58%) 48%, rgb(8 35 58 / 16%) 100%),
+          url("./images/landing-originals/school-community.jpg") center 48% / cover no-repeat;
+        background-attachment: scroll, fixed;
+        background-size: auto, 115% auto;
+      }
+
+      @media (max-width: 650px) and (orientation: portrait) {
+        .page-hero {
+          background-size: auto, auto 115%;
+        }
+      }
+
+      .page-hero[data-contrast-theme="light"] {
+        --hero-text-color: #17364b;
+        --hero-text-shadow: 0 1px 5px rgb(255 255 255 / 85%);
+      }
+
+      .page-hero[data-contrast-theme] h1,
+      .page-hero[data-contrast-theme] p,
+      .page-hero[data-contrast-theme] .eyebrow {
+        color: var(--hero-text-color);
+        text-shadow: var(--hero-text-shadow);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: #e1f2ff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 20px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .page-hero h1 {
+        margin: 0.75rem 0 0.9rem;
+        padding-bottom: 0.55rem;
+        font-family: var(--serif);
+        font-size: clamp(2.7rem, 7vw, 4.5rem);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.03;
+      }
+
+      .page-hero h1::after {
+        display: block;
+        width: 82px;
+        height: 4px;
+        margin-top: 0.85rem;
+        border-radius: 999px;
+        background: var(--hero-text-color);
+        content: "";
+      }
+
+      .page-hero p {
+        max-width: 640px;
+        margin-bottom: 0;
+        color: rgb(255 255 255 / 88%);
+        font-size: 1.05rem;
+      }
+
+      .gallery-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-block: 1.25rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .gallery-nav a {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        padding: 0.45rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--blue-dark);
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .gallery-nav a:hover {
+        border-color: var(--blue);
+        background: var(--blue-pale);
+      }
+
+      .gallery-section {
+        padding-block: clamp(3rem, 7vw, 5rem);
+      }
+
+      .gallery-section + .gallery-section {
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        max-width: 740px;
+        margin-bottom: 1.75rem;
+      }
+
+      .section-heading .eyebrow {
+        color: var(--blue);
+      }
+
+      .section-heading h2 {
+        position: relative;
+        margin: 0.6rem 0;
+        padding-bottom: 0.75rem;
+        font-family: var(--serif);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+
+      .section-heading h2::after {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 64px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--blue);
+        content: "";
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .gallery-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .gallery-card {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .gallery-photo {
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        background: var(--blue-pale);
+      }
+
+      .gallery-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 220ms ease;
+      }
+
+      .gallery-photo:hover img {
+        transform: scale(1.035);
+      }
+
+      .photo-viewer {
+        position: fixed;
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        max-height: none;
+        inset: 0;
+        padding: 3.5rem 4.5rem;
+        border: 0;
+        color: #fff;
+        background: rgb(10 16 22 / 96%);
+      }
+
+      .photo-viewer::backdrop {
+        background: rgb(10 16 22 / 96%);
+      }
+
+      .photo-viewer-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .photo-viewer button {
+        position: absolute;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 55%);
+        border-radius: 50%;
+        color: #fff;
+        background: rgb(30 41 50 / 75%);
+        cursor: pointer;
+        font: inherit;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .photo-viewer button:hover {
+        background: var(--blue);
+      }
+
+      .photo-viewer-close {
+        top: 1rem;
+        right: 1rem;
+      }
+
+      .photo-viewer-previous {
+        top: 50%;
+        left: 1rem;
+        transform: translateY(-50%);
+      }
+
+      .photo-viewer-next {
+        top: 50%;
+        right: 1rem;
+        transform: translateY(-50%);
+      }
+
+      .gallery-card--icon .gallery-photo {
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+
+      .gallery-card--icon .gallery-photo img {
+        width: min(100%, 260px);
+        height: min(100%, 200px);
+        object-fit: contain;
+        transition: transform 220ms ease;
+      }
+
+      .gallery-caption {
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .gallery-caption h3 {
+        display: inline-block;
+        margin: 0;
+        padding: 0 0.85rem 0.55rem;
+        border-bottom: 2px solid var(--blue);
+        color: var(--blue-dark);
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 400;
+      }
+
+      .gallery-caption a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .gallery-caption a:hover {
+        color: var(--blue);
+      }
+
+      .gallery-note {
+        margin: 1.25rem 0 0;
+        padding: 0.85rem 1rem;
+        border-left: 3px solid var(--blue);
+        color: var(--muted);
+        background: var(--blue-pale);
+        font-size: 0.82rem;
+      }
+
+      .staff-category-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .staff-category-card {
+        display: block;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #fff;
+        text-decoration: none;
+      }
+
+      .staff-category-image {
+        display: grid;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        place-items: center;
+        background: var(--blue-pale);
+      }
+
+      .staff-category-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 220ms ease;
+      }
+
+      .staff-category-card:hover .staff-category-image img {
+        transform: scale(1.035);
+      }
+
+      .staff-category-image svg {
+        width: 58px;
+        height: 58px;
+        color: var(--blue);
+      }
+
+      .staff-category-copy {
+        display: grid;
+        min-height: 82px;
+        align-content: center;
+        gap: 0.2rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .staff-category-copy strong {
+        font-size: 0.92rem;
+      }
+
+      .staff-category-copy span {
+        color: var(--blue);
+        font-size: 0.77rem;
+        font-weight: 700;
+      }
+
+      .learner-feature {
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #fff;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        text-decoration: none;
+      }
+
+      .learner-feature-photo {
+        min-height: 250px;
+        overflow: hidden;
+        background: var(--blue-pale);
+      }
+
+      .learner-feature-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 220ms ease;
+      }
+
+      .learner-feature:hover .learner-feature-photo img {
+        transform: scale(1.035);
+      }
+
+      .learner-feature-copy {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(1.4rem, 4vw, 2.5rem);
+      }
+
+      .learner-feature-copy .eyebrow {
+        color: var(--blue);
+      }
+
+      .learner-feature-copy strong {
+        margin-top: 0.55rem;
+        font-family: var(--serif);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 400;
+        line-height: 1.12;
+      }
+
+      .learner-feature-copy span:last-child {
+        margin-top: 0.6rem;
+        color: var(--blue-dark);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      .staff-category-placeholder {
+        display: grid;
+        justify-items: center;
+        gap: 0.45rem;
+        color: var(--blue);
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .staff-category-placeholder svg {
+        width: 58px;
+        height: 58px;
+      }
+
+      .site-footer {
+        padding-block: 1.5rem;
+        color: rgb(255 255 255 / 88%);
+        background: var(--blue-dark);
+        font-size: 0.82rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-inner a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .footer-inner a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 760px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .staff-category-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-hero {
+          background-attachment: scroll;
+        }
+
+        .container {
+          width: min(100% - 2rem, 520px);
+        }
+
+        .topbar-inner {
+          min-height: 0;
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.7rem;
+          padding-block: 0.8rem;
+        }
+
+        .photo-viewer {
+          padding: 4rem 0.5rem;
+        }
+
+        .photo-viewer-previous {
+          left: 0.5rem;
+        }
+
+        .photo-viewer-next {
+          right: 0.5rem;
+        }
+
+        .brand img {
+          width: 64px;
+          height: 54px;
+        }
+
+        .brand-name strong {
+          font-size: 1.2rem;
+        }
+
+        .brand-name span {
+          font-size: 0.95rem;
+        }
+
+        .topbar-contact {
+          justify-content: flex-start;
+          font-size: 0.8rem;
+        }
+
+        .nav-inner {
+          min-height: 52px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .learner-feature {
+          grid-template-columns: 1fr;
+        }
+
+        .learner-feature-photo {
+          min-height: 0;
+          aspect-ratio: 16 / 9;
+        }
+
+        .learner-feature-copy {
+          padding: 1.2rem;
+        }
+
+        .staff-category-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .staff-category-copy {
+          min-height: 70px;
+          align-items: flex-start;
+          padding: 0.7rem;
+        }
+
+        .staff-category-copy strong {
+          font-size: 0.82rem;
+        }
+
+        .gallery-card--icon .gallery-photo {
+          aspect-ratio: 16 / 9;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .gallery-photo img {
+          transition: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./mobile-nav.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <a class="brand" href="./index.html" aria-label="Hazyview Comprehensive School home">
+            <img src="./images/school-logo.jpg" alt="">
+            <span class="brand-name">
+              <strong>Hazyview</strong>
+              <span>Comprehensive School</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="container nav-inner">
+          <button
+            class="mobile-nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="site-nav-links"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="site-nav-links" id="site-nav-links">
+            <a href="./index.html#home">Home</a>
+            <a href="./index.html#about">About us</a>
+            <a href="./index.html#school-info-timetables">School info</a>
+            <a href="./sports.html">Sports &amp; Athletics</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./contact.html">Contact us</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" data-contrast-theme="dark" aria-labelledby="page-title">
+        <div class="container">
+          <span class="eyebrow">Life at Hazyview Comprehensive School</span>
+          <h1 id="page-title">School gallery</h1>
+          <p>Browse school photos by section, including Learner's Life, Sports &amp; Athletics, and Staff.</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <nav class="gallery-nav" aria-label="Gallery sections">
+          <a href="#learner-life">Learner's Life</a>
+          <a href="#staff">Staff</a>
+          <a href="#sports">Sports &amp; Athletics</a>
+        </nav>
+      </div>
+
+      <section class="gallery-section" id="learner-life" aria-labelledby="learner-life-title">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Learning, growing, belonging</span>
+            <h2 id="learner-life-title">Learner's Life</h2>
+            <p>Choose a year to explore school life through photos.</p>
+          </div>
+          <a class="learner-feature" href="./learner-gallery.html" aria-label="Open Life at school photo albums">
+            <span class="learner-feature-photo">
+              <img src="./images/learner-life/2022/learner-life-2022-01.jpg" alt="">
+            </span>
+            <span class="learner-feature-copy">
+              <span class="eyebrow">Photo album</span>
+              <strong>Life at school</strong>
+              <span>Choose a year →</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="staff" aria-labelledby="staff-title">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Our school community</span>
+            <h2 id="staff-title">Staff Gallery</h2>
+            <p>Open the Staff Gallery to browse photo folders for each staff group.</p>
+          </div>
+          <a class="learner-feature" href="./staff-gallery.html" aria-label="Open Staff Gallery photo folders">
+            <span class="learner-feature-photo">
+              <img src="./images/gallery/staff-teaching.jpg" alt="">
+            </span>
+            <span class="learner-feature-copy">
+              <span class="eyebrow">Photo album</span>
+              <strong>Staff Gallery</strong>
+              <span>Choose a photo folder →</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="sports" aria-labelledby="sports-title">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">On the field</span>
+            <h2 id="sports-title">Sports &amp; Athletics</h2>
+            <p>
+              The school lists football/soccer and netball. The photos below show
+              the school's football emblem and grounds.
+            </p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-card gallery-card--icon">
+              <a class="gallery-photo" href="./athletics-gallery.html" aria-label="Open the Athletics Gallery">
+                <img src="./images/gallery/football.png" alt="Blue footballer silhouette kicking a ball">
+              </a>
+              <figcaption class="gallery-caption">
+                <h3><a href="./athletics-gallery.html">Athletics Gallery</a></h3>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card gallery-card--icon">
+              <a class="gallery-photo" href="./soccer-netball-gallery.html" aria-label="Open the Soccer and Netball gallery">
+                <img src="./images/gallery/netball.svg" alt="Illustration of a netball, hoop and post">
+              </a>
+              <figcaption class="gallery-caption">
+                <h3><a href="./soccer-netball-gallery.html">Soccer and Netball</a></h3>
+              </figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <a class="gallery-photo" href="./partnered-schools-gallery.html" aria-label="Open the Partnered Schools gallery">
+                <img src="./images/gallery/school-field.jpg" alt="Open grassy school field with buildings and covered walkways">
+              </a>
+              <figcaption class="gallery-caption">
+                <h3><a href="./partnered-schools-gallery.html">Partnered Schools</a></h3>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="gallery-note">
+            Netball is listed as a school sport, but a netball-specific photo was
+            not available in the school's published gallery. Contact the school
+            to confirm current sports and athletics activities.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Hazyview Comprehensive School · Mahushu, Mpumalanga</span>
+        <a href="./index.html">Back to home</a>
+      </div>
+    </footer>
+    <script src="./photo-viewer.js" defer></script>
+    <script src="./hero-contrast.js" defer></script>
+      <script src="./mobile-nav.js" defer></script>
+  </body>
+</html>
